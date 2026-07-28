@@ -25,14 +25,20 @@
     .nav-links a { color: rgba(255,255,255,0.8); font-weight: 500; }
     .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
 
-    .page-header { background: var(--light-bg); border-bottom: 1px solid #E2E8F0; padding: 4rem 2rem; text-align: center; }
-    .page-header h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
-    .page-header p { color: var(--text-muted); font-size: 1.1rem; }
+    .page-header { 
+      background: linear-gradient(rgba(10, 37, 64, 0.8), rgba(10, 37, 64, 0.8)), 
+                  url('https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white); padding: 5rem 2rem; text-align: center; 
+    }
+    .page-header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .page-header p { color: #CBD5E1; font-size: 1.1rem; }
 
     .content-section { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
-    .feature-card { border: 1px solid #E2E8F0; border-radius: 8px; padding: 2rem; background: var(--white); }
-    .feature-card h3 { color: var(--accent); margin-bottom: 1rem; font-size: 1.25rem; }
+    .feature-card { border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; background: var(--white); }
+    .feature-img { width: 100%; height: 180px; object-fit: cover; }
+    .feature-body { padding: 1.5rem; }
+    .feature-card h3 { color: var(--accent); margin-bottom: 0.8rem; font-size: 1.2rem; }
     .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
 
     .highlight-box { background-color: var(--primary); color: var(--white); border-radius: 12px; padding: 3rem; text-align: center; margin-top: 3rem; }
@@ -69,20 +75,32 @@
   <main class="content-section">
     <div class="grid-2">
       <div class="feature-card">
-        <h3>종자 발아율 및 활력 측정</h3>
-        <p>육안으로 판별하기 힘든 종자의 발아 잠재력과 초기 활력을 비파괴 초분광 영상 분석 기술을 통해 사전에 정밀하게 측정합니다.</p>
+        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="종자 발아" class="feature-img">
+        <div class="feature-body">
+          <h3>종자 발아율 및 활력 측정</h3>
+          <p>육안으로 판별하기 힘든 종자의 발아 잠재력과 초기 활력을 비파괴 초분광 영상 분석 기술을 통해 사전에 정밀하게 측정합니다.</p>
+        </div>
       </div>
       <div class="feature-card">
-        <h3>품종 순도 및 혼입률 평가</h3>
-        <p>종자 외형의 미세한 스펙트럼 차이를 감지하여 다른 품종이나 잡초 종자의 혼입 여부를 신속하고 정확하게 판별합니다.</p>
+        <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=800&q=80" alt="곡물 종자 분석" class="feature-img">
+        <div class="feature-body">
+          <h3>품종 순도 및 혼입률 평가</h3>
+          <p>종자 외형의 미세한 스펙트럼 차이를 감지하여 다른 품종이나 잡초 종자의 혼입 여부를 신속하고 정확하게 판별합니다.</p>
+        </div>
       </div>
       <div class="feature-card">
-        <h3>종자 감염 및 질병 진단</h3>
-        <p>곰팡이, 세균, 바이러스 등에 의해 발생하는 초기의 종자 병원균 감염 여부를 표면 스펙트럼 분석으로 사전에 감지합니다.</p>
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?auto=format&fit=crop&w=800&q=80" alt="식물 및 종자 질병" class="feature-img">
+        <div class="feature-body">
+          <h3>종자 감염 및 질병 진단</h3>
+          <p>곰팡이, 세균, 바이러스 등에 의해 발생하는 초기의 종자 병원균 감염 여부를 표면 스펙트럼 분석으로 사전에 감지합니다.</p>
+        </div>
       </div>
       <div class="feature-card">
-        <h3>자동화 종자 분류 (Sorting)</h3>
-        <p>고속 스펙트럼 처리 머신비전 알고리즘을 결합하여 결함이 있거나 발아력이 떨어지는 종자를 자동으로 선별할 수 있습니다.</p>
+        <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?auto=format&fit=crop&w=800&q=80" alt="자동화 종자 분류" class="feature-img">
+        <div class="feature-body">
+          <h3>자동화 종자 분류 (Sorting)</h3>
+          <p>고속 스펙트럼 처리 머신비전 알고리즘을 결합하여 결함이 있거나 발아력이 떨어지는 종자를 자동으로 선별할 수 있습니다.</p>
+        </div>
       </div>
     </div>
 
