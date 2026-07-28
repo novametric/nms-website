@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>회사 소개 - NMS (Nova MetricS)</title>
+  <style>
+    :root {
+      --primary: #0A2540;
+      --accent: #0073E6;
+      --light-bg: #F8FAFC;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header { background-color: var(--primary); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; }
+    .logo { color: var(--white); font-size: 1.5rem; font-weight: 700; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
+
+    .page-header { background: var(--light-bg); border-bottom: 1px solid #E2E8F0; padding: 4rem 2rem; text-align: center; }
+    .page-header h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+
+    .section { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+    .about-desc { font-size: 1.1rem; color: var(--text-dark); margin-bottom: 3rem; word-break: keep-all; }
+    
+    .profile-card { border: 1px solid #E2E8F0; border-radius: 12px; padding: 2.5rem; background: var(--light-bg); display: flex; flex-direction: column; gap: 1.5rem; }
+    .profile-header h2 { color: var(--primary); font-size: 1.5rem; }
+    .profile-header p { color: var(--accent); font-weight: 600; }
+    .profile-body ul { list-style: none; padding-left: 0; }
+    .profile-body li { margin-bottom: 0.8rem; position: relative; padding-left: 1.2rem; color: var(--text-muted); }
+    .profile-body li::before { content: "•"; color: var(--accent); position: absolute; left: 0; font-weight: bold; }
+
+    footer { background-color: var(--primary); color: #94A3B8; padding: 3rem 2rem; margin-top: 4rem; }
+    .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+
+    @media (max-width: 768px) { .nav-links { gap: 1rem; font-size: 0.9rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">NMS <span>Nova MetricS</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">메인</a></li>
+        <li><a href="seed.html">종자 적용</a></li>
+        <li><a href="food.html">식품 적용</a></li>
+        <li><a href="about.html" class="active">회사 소개</a></li>
+        <li><a href="contact.html">문의하기</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <h1>회사 소개 (About NMS)</h1>
+  </div>
+
+  <main class="section">
+    <div class="about-desc">
+      <p><strong>NMS (Nova MetricS)</strong>는 세계 최고 레벨의 초분광 영상 기술 기업인 덴마크 <strong>Videometer</strong>의 한국 공식 대리점입니다.</p>
+      <br>
+      <p>NMS는 국내 종자 산업, 식품 공정, 바이오 연구 및 정밀 제조 분야 고객에게 최적의 계측 솔루션과 수준 높은 기술 지원 서비스를 제공하고 있습니다. 첨단 광학 기술과 인공지능 기반 분석 알고리즘을 결합하여, 고객이 직면한 품질 관리와 연구 개발의 한계를 극복하도록 돕습니다.</p>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-header">
+        <h2>손동현 (Donghyun Damien Shon)</h2>
+        <p>대표 / Principal Consultant</p>
+      </div>
+      <div class="profile-body">
+        <ul>
+          <li><strong>전문 분야:</strong> 초분광 영상 분석, 정밀 계측 솔루션 컨설팅, 바이오/식품 광학 측정 시스템</li>
+          <li><strong>주요 역할:</strong> Videometer 한국 공식 총판 운영 및 최적 솔루션 공급</li>
+          <li><strong>비전:</strong> 글로벌 최고 기술의 비파괴 표면 분석 장비를 국내 연구소 및 산업 현장에 매끄럽게 도입 및 안착 지원</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h4 style="color: white; margin-bottom: 0.5rem;">NMS (Nova MetricS)</h4>
+        <p>Videometer 한국 공식 대리점 | Email: d.shon@nmslab.kr</p>
+      </div>
+      <p>&copy; 2026 NMS. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

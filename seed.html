@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>종자 적용 분야 - NMS (Videometer)</title>
+  <style>
+    :root {
+      --primary: #0A2540;
+      --accent: #0073E6;
+      --light-bg: #F8FAFC;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header { background-color: var(--primary); position: sticky; top: 0; z-index: 1000; }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; }
+    .logo { color: var(--white); font-size: 1.5rem; font-weight: 700; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.8); font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
+
+    .page-header { background: var(--light-bg); border-bottom: 1px solid #E2E8F0; padding: 4rem 2rem; text-align: center; }
+    .page-header h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .page-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+    .content-section { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+    .feature-card { border: 1px solid #E2E8F0; border-radius: 8px; padding: 2rem; background: var(--white); }
+    .feature-card h3 { color: var(--accent); margin-bottom: 1rem; font-size: 1.25rem; }
+    .feature-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .highlight-box { background-color: var(--primary); color: var(--white); border-radius: 12px; padding: 3rem; text-align: center; margin-top: 3rem; }
+    .highlight-box h2 { margin-bottom: 1rem; }
+    .highlight-box p { color: #94A3B8; margin-bottom: 1.5rem; }
+    .btn { display: inline-block; background: var(--accent); color: var(--white); padding: 0.75rem 1.5rem; border-radius: 6px; font-weight: 600; }
+
+    footer { background-color: var(--primary); color: #94A3B8; padding: 3rem 2rem; margin-top: 4rem; }
+    .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
+
+    @media (max-width: 768px) { .nav-links { gap: 1rem; font-size: 0.9rem; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">NMS <span>Nova MetricS</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">메인</a></li>
+        <li><a href="seed.html" class="active">종자 적용</a></li>
+        <li><a href="food.html">식품 적용</a></li>
+        <li><a href="about.html">회사 소개</a></li>
+        <li><a href="contact.html">문의하기</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="page-header">
+    <h1>종자 산업 적용 솔루션 (Seed Applications)</h1>
+    <p>Videometer의 초분광 영상 기술을 활용한 정밀 종자 표현형 분석 및 품질 평가</p>
+  </div>
+
+  <main class="content-section">
+    <div class="grid-2">
+      <div class="feature-card">
+        <h3>종자 발아율 및 활력 측정</h3>
+        <p>육안으로 판별하기 힘든 종자의 발아 잠재력과 초기 활력을 비파괴 초분광 영상 분석 기술을 통해 사전에 정밀하게 측정합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>품종 순도 및 혼입률 평가</h3>
+        <p>종자 외형의 미세한 스펙트럼 차이를 감지하여 다른 품종이나 잡초 종자의 혼입 여부를 신속하고 정확하게 판별합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>종자 감염 및 질병 진단</h3>
+        <p>곰팡이, 세균, 바이러스 등에 의해 발생하는 초기의 종자 병원균 감염 여부를 표면 스펙트럼 분석으로 사전에 감지합니다.</p>
+      </div>
+      <div class="feature-card">
+        <h3>자동화 종자 분류 (Sorting)</h3>
+        <p>고속 스펙트럼 처리 머신비전 알고리즘을 결합하여 결함이 있거나 발아력이 떨어지는 종자를 자동으로 선별할 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <h2>종자 연구 및 정밀 농업의 혁신</h2>
+      <p>VideometerLab 시스템은 단 몇 초 만에 종자의 화학적·물리적 특성을 시각적 데이터로 전환해 드립니다.</p>
+      <a href="contact.html" class="btn">종자 분석 솔루션 문의하기</a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div>
+        <h4 style="color: white; margin-bottom: 0.5rem;">NMS (Nova MetricS)</h4>
+        <p>Videometer 한국 공식 대리점 | Email: d.shon@nmslab.kr</p>
+      </div>
+      <p>&copy; 2026 NMS. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
