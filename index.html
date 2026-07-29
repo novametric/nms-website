@@ -7,58 +7,91 @@
   <style>
     :root {
       --primary: #0A2540;
-      --accent: #0073E6;
-      --light-bg: #F8FAFC;
-      --text-dark: #1E293B;
-      --text-muted: #64748B;
+      --accent: #00A3E0;
+      --accent-hover: #0082B3;
+      --bg-light: #F4F7FA;
+      --text-dark: #0F172A;
+      --text-muted: #475569;
       --white: #FFFFFF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { color: var(--text-dark); background-color: var(--white); line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
-    header { background-color: var(--primary); position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1rem 2rem; }
-    .logo { color: var(--white); font-size: 1.5rem; font-weight: 700; }
-    .logo span { color: var(--accent); }
+    header { background-color: var(--primary); position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 1.2rem 2rem; }
+    .logo { color: var(--white); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); font-weight: 400; }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
-    .nav-links a { color: rgba(255,255,255,0.8); font-weight: 500; transition: color 0.3s; }
-    .nav-links a:hover, .nav-links a.active { color: var(--white); font-weight: 700; }
+    .nav-links a { color: rgba(255,255,255,0.85); font-weight: 500; font-size: 1rem; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); font-weight: 700; }
 
     .hero { 
-      background: linear-gradient(rgba(10, 37, 64, 0.85), rgba(10, 37, 64, 0.85)), 
+      background: linear-gradient(135deg, rgba(10, 37, 64, 0.92) 0%, rgba(0, 163, 224, 0.85) 100%),
                   url('https://images.unsplash.com/photo-1581093458791-9f3c3900df4b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-      color: var(--white); padding: 7rem 2rem; text-align: center; 
+      color: var(--white); 
+      padding: 6rem 2rem; 
+      text-align: center; 
     }
-    .hero-content { max-width: 800px; margin: 0 auto; }
-    .badge { display: inline-block; background: rgba(0, 115, 230, 0.3); color: #38BDF8; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600; margin-bottom: 1.5rem; border: 1px solid rgba(56, 189, 248, 0.4); }
-    .hero h1 { font-size: 2.8rem; line-height: 1.2; margin-bottom: 1.5rem; }
-    .hero p { font-size: 1.2rem; color: #CBD5E1; margin-bottom: 2rem; word-break: keep-all; }
-    .cta-btn { display: inline-block; background-color: var(--accent); color: var(--white); padding: 0.8rem 2rem; border-radius: 6px; font-weight: 600; transition: background 0.3s; }
-    .cta-btn:hover { background-color: #005BB5; }
+    .hero-content { max-width: 850px; margin: 0 auto; }
+    .badge { display: inline-block; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(5px); color: #E0F2FE; padding: 0.5rem 1.2rem; border-radius: 30px; font-size: 0.95rem; font-weight: 600; margin-bottom: 1.5rem; border: 1px solid rgba(255, 255, 255, 0.3); }
+    .hero h1 { font-size: 2.8rem; line-height: 1.3; margin-bottom: 1.2rem; font-weight: 800; word-break: keep-all; }
+    .hero p { font-size: 1.25rem; color: #E2E8F0; margin-bottom: 2.5rem; word-break: keep-all; }
+    .cta-btn { display: inline-block; background-color: var(--accent); color: var(--white); padding: 0.9rem 2.2rem; border-radius: 8px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 4px 14px rgba(0, 163, 224, 0.4); transition: all 0.3s; }
+    .cta-btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
 
-    .section { max-width: 1200px; margin: 0 auto; padding: 5rem 2rem; }
-    .section-title { text-align: center; margin-bottom: 3rem; }
-    .section-title h2 { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; }
-    .section-title p { color: var(--text-muted); }
-    
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
-    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
-    .card-img { width: 100%; height: 200px; object-fit: cover; }
+    .tech-specs-bar { background-color: var(--primary); color: var(--white); padding: 2.5rem 2rem; border-bottom: 4px solid var(--accent); }
+    .specs-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; text-align: center; }
+    .spec-item h3 { font-size: 2.2rem; color: var(--accent); font-weight: 800; margin-bottom: 0.3rem; }
+    .spec-item p { font-size: 0.95rem; color: #94A3B8; }
+
+    .product-section { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem 1rem 2rem; }
+    .product-box { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 3rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+    .product-img-container { text-align: center; background: #F8FAFC; padding: 1.5rem; border-radius: 12px; border: 1px solid #E2E8F0; display: flex; justify-content: center; align-items: center; min-height: 320px; }
+    .product-img-container img { max-width: 100%; height: auto; max-height: 280px; object-fit: contain; }
+    .product-info h3 { font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem; font-weight: 800; }
+    .product-info .subtitle { color: var(--accent); font-weight: 700; font-size: 1.1rem; margin-bottom: 1rem; display: block; }
+    .product-info p { color: var(--text-muted); margin-bottom: 1.5rem; word-break: keep-all; }
+    .product-features { list-style: none; margin-bottom: 2rem; }
+    .product-features li { margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--text-dark); }
+    .product-features li::before { content: "■"; color: var(--accent); font-size: 0.8rem; }
+
+    .section { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem 5rem 2rem; }
+    .section-title { text-align: center; margin-bottom: 3.5rem; }
+    .section-title h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 0.8rem; font-weight: 700; }
+    .section-title p { color: var(--text-muted); font-size: 1.1rem; word-break: keep-all; }
+
+    .tech-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; background: var(--bg-light); padding: 2.5rem; border-radius: 16px; align-items: center; margin-bottom: 5rem; }
+    .showcase-text h3 { font-size: 1.6rem; color: var(--primary); margin-bottom: 1rem; }
+    .showcase-text p { color: var(--text-muted); margin-bottom: 1.5rem; }
+    .showcase-list { list-style: none; }
+    .showcase-list li { margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; color: var(--text-dark); }
+    .showcase-list li::before { content: "✓"; color: var(--accent); font-weight: 900; }
+    .showcase-visual { display: flex; gap: 1rem; justify-content: center; }
+    .visual-box { background: var(--white); padding: 1rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); text-align: center; flex: 1; }
+    .visual-box img { width: 100%; height: 200px; object-fit: contain; border-radius: 8px; margin-bottom: 0.8rem; background-color: #000; }
+    .visual-box span { font-size: 0.9rem; font-weight: 700; color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    .card { background: var(--white); border: 1px solid #E2E8F0; border-radius: 14px; overflow: hidden; transition: all 0.3s; }
+    .card:hover { transform: translateY(-7px); box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .card-img { width: 100%; height: 220px; object-fit: cover; }
     .card-body { padding: 2rem; }
-    .card h3 { font-size: 1.3rem; margin-bottom: 1rem; color: var(--primary); }
-    .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-    .card-link { color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .card h3 { font-size: 1.4rem; margin-bottom: 0.8rem; color: var(--primary); font-weight: 700; }
+    .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; word-break: keep-all; }
+    .card-link { color: var(--accent); font-weight: 700; display: inline-flex; align-items: center; gap: 0.4rem; }
 
-    footer { background-color: var(--primary); color: #94A3B8; padding: 3rem 2rem; border-top: 1px solid #1E293B; font-size: 0.9rem; }
+    footer { background-color: var(--primary); color: #94A3B8; padding: 3.5rem 2rem; border-top: 1px solid #1E293B; font-size: 0.95rem; }
     .footer-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem; }
-    .footer-info h4 { color: var(--white); margin-bottom: 0.5rem; font-size: 1.1rem; }
+    .footer-info h4 { color: var(--white); margin-bottom: 0.8rem; font-size: 1.2rem; }
 
     @media (max-width: 768px) {
-      .nav-links { gap: 1rem; font-size: 0.9rem; }
-      .hero h1 { font-size: 2rem; }
-      .hero p { font-size: 1rem; }
+      .product-box { grid-template-columns: 1fr; gap: 2rem; }
+      .tech-showcase { grid-template-columns: 1fr; }
+      .showcase-visual { flex-direction: column; }
+      .nav-links { gap: 0.8rem; font-size: 0.85rem; }
+      .hero h1 { font-size: 2.1rem; }
+      .hero p { font-size: 1.05rem; }
     }
   </style>
 </head>
@@ -79,42 +112,112 @@
 
   <section class="hero">
     <div class="hero-content">
-      <span class="badge">Videometer 한국 공식 대리점</span>
-      <h1>초분광 영상 분석 기술의 새로운 표준</h1>
-      <p>NMS는 세계 최고 수준의 Multispectral / Hyperspectral Imaging 기술을 보유한 Videometer의 한국 공식 파트너로서, 종자, 식품, 바이오 분야에 차세대 비파괴 측정 솔루션을 제공합니다.</p>
-      <a href="contact.html" class="cta-btn">제품 문의하기</a>
+      <span class="badge">Videometer 공식 한국 대리점 (NMS)</span>
+      <h1>눈으로 보지 못하는 품질까지 분석합니다</h1>
+      <p>Videometer의 차세대 초분광 영상 분석(Multispectral Imaging) 솔루션으로 종자, 식품, 바이오 제품의 색상, 형태, 화학적 성분을 단 몇 초 만에 비파괴 측정하세요.</p>
+      <a href="contact.html" class="cta-btn">제품 분석 상담 신청</a>
+    </div>
+  </section>
+
+  <div class="tech-specs-bar">
+    <div class="specs-container">
+      <div class="spec-item">
+        <h3>5~10초</h3>
+        <p>샘플 1개당 스펙트럼 분석 완료 소요시간</p>
+      </div>
+      <div class="spec-item">
+        <h3>19+ 파장</h3>
+        <p>UV부터 Visual, NIR 영역대 정밀 수집</p>
+      </div>
+      <div class="spec-item">
+        <h3>12.3 Mpx</h3>
+        <p>파장당 고해상도 수치화 데이터 제공</p>
+      </div>
+      <div class="spec-item">
+        <h3>100% 비파괴</h3>
+        <p>시약 없이 표면 성분 및 상태 자동 판별</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="product-section">
+    <div class="product-box">
+      <div class="product-img-container">
+        <!-- 1. VideometerLab 4 장비 이미지 -->
+        <img src="image_d01a75.png" alt="VideometerLab 4 장비">
+      </div>
+      <div class="product-info">
+        <h3>VideometerLab 4</h3>
+        <span class="subtitle">플래그십 다분광 초분광 영상 분석 시스템</span>
+        <p>통합 구형 조명과 Strobed LED 기술을 결합하여, 표면의 색상, 질감, 화학적 조성을 픽셀 단위 스펙트럼 데이터로 정밀 측정합니다.</p>
+        <ul class="product-features">
+          <li><strong>측정 영역:</strong> 최대 90 x 123 mm</li>
+          <li><strong>파장 대역:</strong> 365 ~ 970 nm (19+ 파장 선택 가능)</li>
+          <li><strong>해상도:</strong> 12.3 Mpixel (30 µm/pixel)</li>
+          <li><strong>옵션:</strong> Autofeeder, 백라이트, 형광 분석 필터 체인저</li>
+        </ul>
+        <a href="contact.html" class="cta-btn" style="padding: 0.7rem 1.5rem; font-size: 0.95rem;">VideometerLab 4 데모 요청</a>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="section-title">
-      <h2>주요 적용 분야</h2>
-      <p>Videometer의 혁신적인 표면 스펙트럼 분석 기술을 경험해보세요.</p>
+      <h2>초분광 영상 분석(Multispectral Imaging)이란?</h2>
+      <p>육안이나 일반 카메라로는 구별할 수 없는 미세한 성분 차이와 결함을 파장별 스펙트럼 데이터로 시각화합니다.</p>
+    </div>
+
+    <div class="tech-showcase">
+      <div class="showcase-text">
+        <h3>VideometerLab이 특별한 이유</h3>
+        <p>단순한 이미지 촬영을 넘어 19개 이상의 LED 파장을 순차적으로 조사하여, 샘플 표면의 모든 픽셀마다 독자적인 스펙트럼 데이터를 추출합니다.</p>
+        <ul class="showcase-list">
+          <li>종자의 발아율 및 품종 순도 판별</li>
+          <li>식품 내 독소(곰팡이), 미세 이물질 감지</li>
+          <li>수분 분포 및 수확 후 품질 균일도 평가</li>
+        </ul>
+      </div>
+      <div class="showcase-visual">
+        <div class="visual-box">
+          <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=500&q=80" alt="일반 곡물 샘플 육안 영상">
+          <span>[일반 육안 영상]</span>
+        </div>
+        <div class="visual-box">
+          <!-- 2. Videometer 히트맵 이미지 -->
+          <img src="image_d01a34.png" alt="Videometer 히트맵 분석 데이터">
+          <span>[Videometer 히트맵]</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>분야별 맞춤 적용 솔루션</h2>
+      <p>NMS가 제공하는 분야별 초분광 시스템 활용법을 확인해보세요.</p>
     </div>
 
     <div class="grid">
       <div class="card">
-        <img src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&w=800&q=80" alt="종자 연구" class="card-img">
+        <img src="https://images.unsplash.com/photo-1530507629858-e4977d30e9e0?auto=format&fit=crop&w=800&q=80" alt="종자 연구 및 분석" class="card-img">
         <div class="card-body">
-          <h3>종자 분석 솔루션</h3>
-          <p>종자 발아율 평가, 품종 순도 검사, 질병 감지 등 정밀 농업과 종자 연구를 위한 초분광 표현형 분석 기술을 제공합니다.</p>
-          <a href="seed.html" class="card-link">자세히 보기 &rarr;</a>
+          <h3>종자 연구 (Seed)</h3>
+          <p>발아율 예측, 병충해 감지, 품종 개량 및 소형 종자부터 대량 곡물까지 정밀한 표현형 분석을 지원합니다.</p>
+          <a href="seed.html" class="card-link">종자 솔루션 보기 &rarr;</a>
         </div>
       </div>
       <div class="card">
-        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80" alt="식품 검사" class="card-img">
+        <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80" alt="식품 품질 관리" class="card-img">
         <div class="card-body">
-          <h3>식품 품질 & 안전</h3>
-          <p>식품의 성분 분석, 신선도 검사, 미세 이물질 검출 등 생산 및 유통 프로세스 전반의 품질 관리를 자동화합니다.</p>
-          <a href="food.html" class="card-link">자세히 보기 &rarr;</a>
+          <h3>식품 & 바이오 (Food)</h3>
+          <p>신선도 평가, 이물질 검출, 성분 함량 예측 등 식품 생산 라인의 품질 관리 프로세스를 자동화합니다.</p>
+          <a href="food.html" class="card-link">식품 솔루션 보기 &rarr;</a>
         </div>
       </div>
       <div class="card">
-        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="분석 장비 연구" class="card-img">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="NMS 회사소개" class="card-img">
         <div class="card-body">
-          <h3>NMS 소개</h3>
-          <p>Videometer 솔루션의 한국 공급 및 전문 기술 지원을 담당하는 NMS(Nova MetricS)의 전문성을 소개합니다.</p>
-          <a href="about.html" class="card-link">자세히 보기 &rarr;</a>
+          <h3>NMS 회사 소개</h3>
+          <p>Videometer의 한국 파트너인 NMS(Nova MetricS)의 전문 엔지니어링 솔루션과 대표자 경력을 소개합니다.</p>
+          <a href="about.html" class="card-link">회사 소개 보기 &rarr;</a>
         </div>
       </div>
     </div>
@@ -125,6 +228,7 @@
       <div class="footer-info">
         <h4>NMS (Nova MetricS)</h4>
         <p>Videometer 한국 공식 대리점</p>
+        <p>대표: 손동현 (Damien Shon)</p>
         <p>이메일: d.shon@nmslab.kr | 전화: 010-2818-4778</p>
       </div>
       <div>
